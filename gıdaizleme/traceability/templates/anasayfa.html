@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa - OKYAY Gıda{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">Tüm Ürünlerimiz</h2>
+<div class="row">
+  {% for urun in urunler %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      <img src="/static/urun_gorselleri/{{ urun.id }}.jpg" class="card-img-top" alt="{{ urun.ad }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ urun.ad }}</h5>
+        <p class="card-text">Parti No: {{ urun.parti_numarasi }}</p>
+        <a href="{% url 'urun_detayi' urun.id %}" class="btn btn-primary">Detaylar</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
